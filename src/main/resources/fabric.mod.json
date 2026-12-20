@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "combatmastery",
+	"version": "${version}",
+	"name": "Combat Mastery",
+	"description": "Earn kill-based rank tags for sword, axe, mace, spear and TNT minecarts.",
+	"authors": ["You"],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.combatmastery.CombatMastery"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
