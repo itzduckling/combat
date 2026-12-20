@@ -11,7 +11,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.scores.PlayerTeam;
@@ -90,13 +89,13 @@ public class MasteryManager {
 	// ---------- TNT minecart ownership ----------
 
 	public void markMinecartOwner(Entity minecart, ServerPlayer player) {
-		if (minecart.getType() != EntityType.TNT_MINECART) return;
+		if (!isTntMinecart(minecart)) return;
 		if (minecartOwners.size() > 512) minecartOwners.clear();
 		minecartOwners.put(minecart.getUUID(), player.getUUID());
 	}
 
 	private static boolean isTntMinecart(Entity e) {
-		return e != null && e.getType() == EntityType.TNT_MINECART;
+		return e != null && BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().equals("tnt_minecart");
 	}
 
 	// ---------- hit + kill tracking ----------
