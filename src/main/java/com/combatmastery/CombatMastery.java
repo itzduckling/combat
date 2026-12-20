@@ -1,5 +1,6 @@
 package com.combatmastery;
 
+import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -7,6 +8,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.Commands;
@@ -68,7 +70,7 @@ public class CombatMastery implements ModInitializer {
 						.then(Commands.argument("amount", IntegerArgumentType.integer(-1000, 1000))
 							.executes(ctx -> {
 								ServerPlayer player = ctx.getSource().getPlayerOrException();
-								if (!ctx.getSource().getServer().isSingleplayer()) {
+								if (!isSingleplayerGame()) {
 									player.sendSystemMessage(Component.literal("Test commands only work in singleplayer."));
 									return 0;
 								}
@@ -86,7 +88,7 @@ public class CombatMastery implements ModInitializer {
 				.then(Commands.literal("reset")
 					.executes(ctx -> {
 						ServerPlayer player = ctx.getSource().getPlayerOrException();
-						if (!ctx.getSource().getServer().isSingleplayer()) {
+						if (!isSingleplayerGame()) {
 							player.sendSystemMessage(Component.literal("Test commands only work in singleplayer."));
 							return 0;
 						}
@@ -94,6 +96,11 @@ public class CombatMastery implements ModInitializer {
 						player.sendSystemMessage(Component.literal("Your mastery progress was reset."));
 						return 1;
 					}))));
+	}
+
+	/** True only when running inside the Minecraft client (singleplayer/LAN host). Always false on a dedicated server. */
+	private static boolean isSingleplayerGame() {
+		return FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT;
 	}
 
 	private static Weapon parseWeapon(String text) {
